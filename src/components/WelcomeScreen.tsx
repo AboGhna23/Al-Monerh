@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, BookOpen, Moon, Sun, CheckCircle2, Layers, Award } from 'lucide-react';
+import { ArrowLeft, BookOpen, Moon, Sun, CheckCircle2, FileText, Award } from 'lucide-react';
 import { ThemeMode } from '../hooks/useLearningProgress';
 
 interface WelcomeScreenProps {
@@ -98,10 +98,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
                 <div className="rounded-md bg-[#F6F2E9] dark:bg-[#202B37] border border-[#E5DEC9] dark:border-[#364659] px-3 py-2.5 text-center">
                   <div className="flex justify-center mb-1">
-                    <Layers className="w-4 h-4 text-[#8C6D46] dark:text-[#D4B475]" />
+                    <FileText className="w-4 h-4 text-[#8C6D46] dark:text-[#D4B475]" />
                   </div>
-                  <div className="text-base font-bold text-[#1B4D3E] dark:text-[#F2EFE9]">6</div>
-                  <div className="text-xs text-[#525B6B] dark:text-[#B4C0CE]">محاور مرتبة</div>
+                  <div className="text-base font-bold text-[#1B4D3E] dark:text-[#F2EFE9]">4</div>
+                  <div className="text-xs text-[#525B6B] dark:text-[#B4C0CE]">ملفات وشروح PDF</div>
                 </div>
 
                 <div className="rounded-md bg-[#F6F2E9] dark:bg-[#202B37] border border-[#E5DEC9] dark:border-[#364659] px-3 py-2.5 text-center">

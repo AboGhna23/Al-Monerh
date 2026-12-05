@@ -1,6 +1,6 @@
 import React from 'react';
 import { Menu, Moon, Sun, User } from 'lucide-react';
-import { getSectionById, getVerseById } from '../data/munirahData';
+import { getVerseById } from '../data/munirahData';
 import { ThemeMode } from '../hooks/useLearningProgress';
 import { ActiveView } from './Sidebar';
 
@@ -27,21 +27,20 @@ export const TopBar: React.FC<TopBarProps> = ({
   let subheading = 'منظومة المنيرة في مهم علم السيرة';
 
   if (activeView.type === 'dashboard') {
-    heading = 'لوحة المتابعة وفهرس الأبيات';
-    subheading = '6 محاور · 20 بيتاً';
+    heading = 'فهرس المحتويات';
+    subheading = 'منظومة المنيرة · 20 بيتاً';
   } else if (activeView.type === 'full-poem') {
     heading = 'متن المنظومة واختبار الحفظ';
     subheading = 'العشرون بيتاً بالتشكيل للمراجعة والتسميع';
   } else if (activeView.type === 'verse') {
     const verse = getVerseById(activeView.verseId);
-    const section = verse ? getSectionById(verse.sectionId) : undefined;
     heading = verse ? `البيت ${verse.id}: ${verse.title}` : 'درس البيت';
-    subheading = section ? `المحور ${section.id}: ${section.title}` : '';
+    subheading = verse ? `منظومة المنيرة في مهم علم السيرة · البيت ${verse.id} من 20` : '';
   }
 
   return (
     <header className="sticky top-0 z-30 bg-[#FBF9F4]/95 dark:bg-[#283544]/95 backdrop-blur-sm border-b border-[#E5DEC9] dark:border-[#364659]">
-      <div className="max-w-4xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2.5 sm:gap-4">
+      <div className="max-w-5xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2.5 sm:gap-4">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           {/* زر القائمة الجانبية على الجوال */}
           <button

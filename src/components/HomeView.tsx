@@ -56,7 +56,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ progress, stats, onNavigate 
 
         <p className="mt-2.5 max-w-xl mx-auto text-sm sm:text-[15px] leading-relaxed text-[#525B6B] dark:text-[#B4C0CE]">
           منظومة مختصرة تقع في عشرين بيتاً للشيخ د. صالح بن عبد الله العصيمي، تجمع مهمات سيرة
-          النبي ﷺ في ستة محاور مرتّبة للدراسة والحفظ والمراجعة.
+          النبي ﷺ للدراسة والحفظ والمراجعة.
         </p>
 
         {/* شريط حالة مختصر جداً */}
@@ -89,7 +89,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ progress, stats, onNavigate 
 
       {/* بطاقات الدخول الثلاث للأقسام الأساسية */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* 1. لوحة المتابعة وفهرس الأبيات */}
+        {/* 1. فهرس المحتويات */}
         <button
           type="button"
           onClick={() => onNavigate({ type: 'dashboard' })}
@@ -102,10 +102,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ progress, stats, onNavigate 
 
             <div>
               <h3 className="text-base font-bold text-[#1B4D3E] dark:text-[#F2EFE9]">
-                لوحة المتابعة وفهرس الأبيات
+                فهرس المحتويات
               </h3>
               <p className="text-xs sm:text-sm text-[#525B6B] dark:text-[#B4C0CE] mt-1 leading-relaxed">
-                استعرض المحاور الستة والأبيات العشرين، وتابع نسبة الإنجاز ودرجات اختباراتك.
+                استعرض الأبيات العشرين وملفات الشروح والمصادر، وتابع نسبة الإنجاز ودرجات اختباراتك.
               </p>
             </div>
 
@@ -127,7 +127,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ progress, stats, onNavigate 
           </div>
 
           <div className="pt-3 border-t border-[#E5DEC9] dark:border-[#364659] flex items-center justify-between text-xs font-semibold text-[#1B4D3E] dark:text-[#D4B475]">
-            <span>فتح لوحة المتابعة</span>
+            <span>فتح فهرس المحتويات</span>
             <ArrowLeft className="w-4 h-4" />
           </div>
         </button>

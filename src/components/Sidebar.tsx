@@ -46,7 +46,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onToggleTheme,
   onOpenSettings,
 }) => {
-  // جميع المحاور الستة مغلقة افتراضياً (Collapsed by default) ولا تُفتح إلا بنقر المستخدم
+  // جميع المجموعات الموضوعية مغلقة افتراضياً (Collapsed by default) ولا تُفتح إلا بنقر المستخدم
   const [expandedSections, setExpandedSections] = useState<Record<number, boolean>>({});
 
   const toggleSection = (sectionId: number) => {
@@ -139,7 +139,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           }`}
         >
           <LayoutDashboard className="w-4 h-4 shrink-0" />
-          <span>لوحة المتابعة والفهرس</span>
+          <span>فهرس المحتويات</span>
         </button>
 
         <button
@@ -156,13 +156,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
       </div>
 
-      {/* قائمة المحاور الستة (مغلقة افتراضياً) */}
+      {/* فهرس المنظومة (المجموعات مغلقة افتراضياً) */}
       <nav
-        aria-label="فهرس الأبيات والمحاور"
+        aria-label="فهرس المنظومة"
         className="flex-1 overflow-y-auto px-3 py-3 space-y-1.5"
       >
         <p className="px-2 pb-1 text-[11px] font-medium text-[#525B6B] dark:text-[#B4C0CE]">
-          المحاور الستة (انقر لفتح الأبيات)
+          فهرس المنظومة
         </p>
 
         {MUNIRAH_SECTIONS.map((section) => {

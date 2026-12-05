@@ -6,14 +6,11 @@ import {
   EyeOff,
   Headphones,
   Highlighter,
-  Layers,
-  ListOrdered,
   RotateCcw,
   Trash2,
 } from 'lucide-react';
 import {
   FULL_POEM_RECITATIONS,
-  MUNIRAH_SECTIONS,
   MUNIRAH_VERSES,
 } from '../data/munirahData';
 import { StoredProgress } from '../hooks/useLearningProgress';
@@ -34,7 +31,6 @@ export const FullPoemView: React.FC<FullPoemViewProps> = ({
   onToggleDifficultWord,
   onClearDifficultWords,
 }) => {
-  const [groupBySection, setGroupBySection] = useState(false);
   const [hideMode, setHideMode] = useState<HideMode>('full');
   /**
    * درجة الكشف لكل بيت:
@@ -241,37 +237,13 @@ export const FullPoemView: React.FC<FullPoemViewProps> = ({
     <div className="space-y-5">
       {/* لوحة التحكم في أوضاع الحفظ والتسميع وتحديد الكلمات الصعبة */}
       <div className="rounded-lg bg-[#FBF9F4] dark:bg-[#283544] border border-[#E5DEC9] dark:border-[#364659] p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 className="font-amiri text-2xl font-bold text-[#1B4D3E] dark:text-[#F2EFE9]">
-              متن منظومة المنيرة واختبار الحفظ
-            </h2>
-            <p className="text-xs sm:text-sm text-[#525B6B] dark:text-[#B4C0CE] mt-0.5">
-              عشرون بيتاً بالتشكيل الدقيق — اختر وضع الإخفاء المناسب أو فعّل تحديد الكلمات الصعبة.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setGroupBySection((prev) => !prev)}
-            className={`self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border transition-colors ${
-              groupBySection
-                ? 'bg-[#1B4D3E] text-[#FBF9F4] border-[#1B4D3E] dark:bg-[#D4B475] dark:text-[#202B37] dark:border-[#D4B475]'
-                : 'bg-[#F6F2E9] dark:bg-[#202B37] border-[#E5DEC9] dark:border-[#364659] text-[#1F242D] dark:text-[#F2EFE9] hover:border-[#1B4D3E] dark:hover:border-[#D4B475]'
-            }`}
-          >
-            {groupBySection ? (
-              <>
-                <ListOrdered className="w-3.5 h-3.5" />
-                <span>عرض متصل</span>
-              </>
-            ) : (
-              <>
-                <Layers className="w-3.5 h-3.5" />
-                <span>تصنيف بالمحاور</span>
-              </>
-            )}
-          </button>
+        <div>
+          <h2 className="font-amiri text-2xl font-bold text-[#1B4D3E] dark:text-[#F2EFE9]">
+            متن منظومة المنيرة واختبار الحفظ
+          </h2>
+          <p className="text-xs sm:text-sm text-[#525B6B] dark:text-[#B4C0CE] mt-0.5">
+            عشرون بيتاً بالتشكيل الدقيق — اختر وضع الإخفاء المناسب أو فعّل تحديد الكلمات الصعبة.
+          </p>
         </div>
 
         {/* شريط أوضاع الإخفاء الثلاثة + زر تحديد الكلمات الصعبة */}
@@ -413,7 +385,7 @@ export const FullPoemView: React.FC<FullPoemViewProps> = ({
                       : 'bg-[#F6F2E9] dark:bg-[#202B37] border-[#E5DEC9] dark:border-[#364659] text-[#1F242D] dark:text-[#F2EFE9] hover:border-[#1B4D3E] dark:hover:border-[#D4B475]'
                   }`}
                 >
-                  {isSelected ? `إخفاء: ${item.reciter}` : `قراءة ${item.reciter}`}
+                  {isSelected ? `إخفاء: قراءة ${item.reciter}` : `قراءة ${item.reciter}`}
                 </button>
               );
             })}
@@ -448,28 +420,7 @@ export const FullPoemView: React.FC<FullPoemViewProps> = ({
         </div>
 
         {/* الأبيات العشرون */}
-        {!groupBySection ? (
-          <div>{MUNIRAH_VERSES.map((verse) => renderVerseRow(verse))}</div>
-        ) : (
-          <div>
-            {MUNIRAH_SECTIONS.map((section) => {
-              const verses = MUNIRAH_VERSES.filter((v) => v.sectionId === section.id);
-              return (
-                <div key={section.id}>
-                  <div className="px-5 py-2.5 bg-[#EFE9DC]/70 dark:bg-[#2F3E4F]/70 border-y border-[#E5DEC9] dark:border-[#364659] flex items-center justify-between">
-                    <h3 className="text-xs sm:text-sm font-bold text-[#1B4D3E] dark:text-[#D4B475]">
-                      {section.id}. {section.title}
-                    </h3>
-                    <span className="text-xs text-[#525B6B] dark:text-[#B4C0CE]">
-                      الأبيات {section.verseRange[0]}–{section.verseRange[1]}
-                    </span>
-                  </div>
-                  {verses.map((verse) => renderVerseRow(verse))}
-                </div>
-              );
-            })}
-          </div>
-        )}
+        <div>{MUNIRAH_VERSES.map((verse) => renderVerseRow(verse))}</div>
 
         {/* خاتمة المتن */}
         <div className="px-6 py-4 text-center border-t border-[#E5DEC9] dark:border-[#364659] bg-[#EFE9DC]/35 dark:bg-[#2F3E4F]/35">

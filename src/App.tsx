@@ -100,7 +100,7 @@ export const App: React.FC = () => {
           onOpenSettings={() => setSettingsOpen(true)}
         />
 
-        <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           {activeView.type === 'home' && (
             <HomeView progress={progress} stats={stats} onNavigate={handleNavigate} />
           )}
