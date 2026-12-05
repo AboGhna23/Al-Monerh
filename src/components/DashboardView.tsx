@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import {
   ArrowLeft,
   Award,
@@ -11,9 +11,9 @@ import {
   ExternalLink,
   Eye,
   FileText,
+  Loader2,
   PlayCircle,
   ScrollText,
-  X,
 } from 'lucide-react';
 import {
   MUNIRAH_PDF_FILES,
@@ -24,6 +24,10 @@ import {
 } from '../data/munirahData';
 import { StoredProgress } from '../hooks/useLearningProgress';
 import { ActiveView } from './Sidebar';
+
+const PdfViewerModal = lazy(() =>
+  import('./PdfViewerModal').then((module) => ({ default: module.PdfViewerModal }))
+);
 
 interface DashboardViewProps {
   progress: StoredProgress;
@@ -75,28 +79,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const handleNextSlide = () => {
     setCurrentSlide((prev) => Math.min(TOTAL_SLIDES - 1, prev + 1));
   };
-
-  // إغلاق عارض PDF بزر Escape ومنع تمرير الخلفية أثناء فتحه
-  useEffect(() => {
-    if (!activePdf) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setActivePdf(null);
-      }
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activePdf]);
-
-  const activePdfUrl = activePdf ? getPdfUrl(activePdf.fileName) : '';
 
   return (
     <div className="space-y-8">
@@ -448,85 +430,30 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </section>
 
-      {/* عارض PDF مدمج داخل نافذة واسعة */}
+      {/* عارض PDF مدمج عبر pdfjs-dist يعمل مباشرة على الجوال والحاسوب */}
       {activePdf && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-[#202B37]/75 backdrop-blur-[1px]"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="pdf-viewer-title"
-          onClick={() => setActivePdf(null)}
+        <Suspense
+          fallback={
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#202B37]/75 backdrop-blur-[1px]"
+              role="dialog"
+              aria-modal="true"
+            >
+              <div className="rounded-lg bg-[#FBF9F4] dark:bg-[#283544] border border-[#E5DEC9] dark:border-[#364659] px-6 py-5 flex items-center gap-3 shadow-xl">
+                <Loader2 className="w-5 h-5 animate-spin text-[#1B4D3E] dark:text-[#D4B475]" />
+                <span className="text-sm font-medium text-[#1B4D3E] dark:text-[#F2EFE9]">
+                  جارٍ فتح عارض الملف...
+                </span>
+              </div>
+            </div>
+          }
         >
-          <div
-            className="w-full max-w-5xl h-[88vh] rounded-lg bg-[#FBF9F4] dark:bg-[#283544] border border-[#E5DEC9] dark:border-[#364659] shadow-xl flex flex-col overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* شريط أدوات عارض الملف */}
-            <div className="px-4 py-3 bg-[#EFE9DC]/75 dark:bg-[#2F3E4F]/85 border-b border-[#E5DEC9] dark:border-[#364659] flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2 min-w-0">
-                <FileText className="w-4 h-4 text-[#1B4D3E] dark:text-[#D4B475] shrink-0" />
-                <div className="min-w-0">
-                  <h4
-                    id="pdf-viewer-title"
-                    className="text-xs sm:text-sm font-bold text-[#1B4D3E] dark:text-[#F2EFE9] truncate"
-                  >
-                    {activePdf.title}
-                  </h4>
-                  <p className="text-[11px] text-[#525B6B] dark:text-[#B4C0CE] truncate">
-                    {activePdf.pagesLabel}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <a
-                  href={activePdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium border border-[#E5DEC9] dark:border-[#364659] bg-[#FBF9F4] dark:bg-[#202B37] text-[#1B4D3E] dark:text-[#D4B475] hover:border-[#1B4D3E] dark:hover:border-[#D4B475] transition-colors"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>فتح في تبويب جديد</span>
-                </a>
-
-                <a
-                  href={activePdfUrl}
-                  download={activePdf.fileName}
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium border border-[#E5DEC9] dark:border-[#364659] bg-[#FBF9F4] dark:bg-[#202B37] text-[#1F242D] dark:text-[#F2EFE9] hover:border-[#1B4D3E] dark:hover:border-[#D4B475] transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5 text-[#8C6D46] dark:text-[#D4B475]" />
-                  <span className="hidden sm:inline">تنزيل</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => setActivePdf(null)}
-                  className="p-1.5 rounded-md border border-[#E5DEC9] dark:border-[#364659] bg-[#FBF9F4] dark:bg-[#202B37] text-[#525B6B] dark:text-[#B4C0CE] hover:text-[#1F242D] dark:hover:text-[#F2EFE9] hover:border-[#1B4D3E] dark:hover:border-[#D4B475] transition-colors"
-                  aria-label="إغلاق العارض"
-                  title="إغلاق"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* مساحة عرض ملف PDF */}
-            <div className="flex-1 min-h-0 bg-[#EFE9DC] dark:bg-[#202B37]">
-              <iframe
-                key={activePdfUrl}
-                src={activePdfUrl}
-                title={activePdf.title}
-                className="w-full h-full border-0"
-              />
-            </div>
-
-            {/* ملاحظة مساعدة لمتصفحات الجوال */}
-            <div className="px-4 py-2 bg-[#F6F2E9] dark:bg-[#202B37] border-t border-[#E5DEC9] dark:border-[#364659] text-[11px] text-[#525B6B] dark:text-[#B4C0CE] text-center">
-              إذا لم يظهر الملف داخل النافذة على متصفح الجوال، استخدم زر «فتح في تبويب جديد» أو
-              «تنزيل» بالأعلى.
-            </div>
-          </div>
-        </div>
+          <PdfViewerModal
+            file={activePdf}
+            pdfUrl={getPdfUrl(activePdf.fileName)}
+            onClose={() => setActivePdf(null)}
+          />
+        </Suspense>
       )}
     </div>
   );
