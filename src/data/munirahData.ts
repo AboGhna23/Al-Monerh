@@ -47,40 +47,60 @@ export const FULL_POEM_RECITATIONS: RecitationItem[] = [
 
 export interface PdfResource {
   id: string;
+  slug: string;
   title: string;
   subtitle: string;
   fileName: string;
+  pageCount: number;
   pagesLabel: string;
+  pageWidth: number;
+  pageHeight: number;
 }
 
 export const MUNIRAH_PDF_FILES: PdfResource[] = [
   {
     id: 'matn-almunirah',
+    slug: 'matn-almunirah',
     title: 'متن منظومة المنيرة',
     subtitle: 'المتن كاملاً بالتشكيل الدقيق (20 بيتاً)',
     fileName: 'matn-almunirah.pdf',
+    pageCount: 5,
     pagesLabel: '5 صفحات',
+    pageWidth: 1576,
+    pageHeight: 886,
   },
   {
     id: 'matn-hawashi',
+    slug: 'matn-hawashi',
     title: 'المنيرة في علم السيرة بالحواشي',
     subtitle: 'متن المنظومة مذيّلاً بالحواشي والتعليقات المختصرة',
     fileName: 'matn-hawashi.pdf',
+    pageCount: 3,
     pagesLabel: '3 صفحات',
+    pageWidth: 1654,
+    pageHeight: 2339,
   },
   {
     id: 'sharh-osaimi',
+    slug: 'sharh-osaimi',
     title: 'شرح منظومة المنيرة — الشيخ د. صالح العصيمي',
     subtitle: 'الشرح المفرّغ من الدرس الصوتي لناظم المنظومة حفظه الله',
     fileName: 'sharh-osaimi.pdf',
+    pageCount: 32,
     pagesLabel: '32 صفحة',
+    pageWidth: 1653,
+    pageHeight: 2339,
   },
   {
     id: 'sharh-almarri',
+    slug: 'sharh-almarri',
     title: 'شرح منظومة المنيرة — محمد بن طوق المري',
     subtitle: 'شرح مختصر وميسّر لأبيات منظومة المنيرة في السيرة',
     fileName: 'sharh-almarri.pdf',
+    pageCount: 20,
     pagesLabel: '20 صفحة',
+    pageWidth: 1654,
+    pageHeight: 2339,
   },
 ];
 

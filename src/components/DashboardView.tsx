@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowLeft,
   Award,
@@ -11,7 +11,6 @@ import {
   ExternalLink,
   Eye,
   FileText,
-  Loader2,
   PlayCircle,
   ScrollText,
 } from 'lucide-react';
@@ -24,10 +23,7 @@ import {
 } from '../data/munirahData';
 import { StoredProgress } from '../hooks/useLearningProgress';
 import { ActiveView } from './Sidebar';
-
-const PdfViewerModal = lazy(() =>
-  import('./PdfViewerModal').then((module) => ({ default: module.PdfViewerModal }))
-);
+import { PdfViewerModal } from './PdfViewerModal';
 
 interface DashboardViewProps {
   progress: StoredProgress;
@@ -430,30 +426,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </section>
 
-      {/* عارض PDF مدمج عبر pdfjs-dist يعمل مباشرة على الجوال والحاسوب */}
+      {/* عارض صفحات الملف (صور WebP عالية الدقة تعمل على جميع الأجهزة) */}
       {activePdf && (
-        <Suspense
-          fallback={
-            <div
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#202B37]/75 backdrop-blur-[1px]"
-              role="dialog"
-              aria-modal="true"
-            >
-              <div className="rounded-lg bg-[#FBF9F4] dark:bg-[#283544] border border-[#E5DEC9] dark:border-[#364659] px-6 py-5 flex items-center gap-3 shadow-xl">
-                <Loader2 className="w-5 h-5 animate-spin text-[#1B4D3E] dark:text-[#D4B475]" />
-                <span className="text-sm font-medium text-[#1B4D3E] dark:text-[#F2EFE9]">
-                  جارٍ فتح عارض الملف...
-                </span>
-              </div>
-            </div>
-          }
-        >
-          <PdfViewerModal
-            file={activePdf}
-            pdfUrl={getPdfUrl(activePdf.fileName)}
-            onClose={() => setActivePdf(null)}
-          />
-        </Suspense>
+        <PdfViewerModal
+          file={activePdf}
+          pdfUrl={getPdfUrl(activePdf.fileName)}
+          onClose={() => setActivePdf(null)}
+        />
       )}
     </div>
   );
