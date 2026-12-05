@@ -9,7 +9,7 @@ export default {
         amiri: ['"Amiri"', 'Georgia', 'serif'],
       },
       colors: {
-        // الوضع النهاري — سكري هادئ ورصين (دون أبيض ناصع)
+        // الوضع النهاري — سكري هادئ + أخضر تراثي عميق + برونزي (دون أبيض ناصع أو أزرق)
         cream: {
           bg: '#F6F2E9',
           card: '#FBF9F4',
@@ -17,19 +17,20 @@ export default {
           border: '#E5DEC9',
           text: '#1F242D',
           muted: '#525B6B',
-          accent: '#1B365D',
+          emerald: '#1B4D3E',
+          emeraldHover: '#143B2F',
+          emeraldSoft: '#E6F0EC',
           bronze: '#8C6D46',
         },
-        // الوضع الليلي — كحلي عميق
-        navy: {
-          bg: '#0C1628',
-          card: '#13223A',
-          subtle: '#1A2D4B',
-          border: '#223656',
+        // الوضع الليلي — كحلي رمادي هادئ (Muted Slate Navy)
+        slateNavy: {
+          bg: '#202B37',
+          card: '#283544',
+          subtle: '#2F3E4F',
+          border: '#364659',
           text: '#F2EFE9',
-          muted: '#A6B5C9',
+          muted: '#B4C0CE',
           gold: '#D4B475',
-          accent: '#7CA3D6',
         },
       },
     },

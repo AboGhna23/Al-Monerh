@@ -16,6 +16,8 @@ export interface StoredProgress {
   completedVerses: number[];
   quizResults: Record<number, VerseQuizResult>;
   lastVisitedVerseId: number;
+  /** مفاتيح الكلمات المحددة ككلمات صعبة في صفحة المتن (مثل: "1:sadr:2") */
+  difficultWords: Record<string, boolean>;
 }
 
 const PROGRESS_STORAGE_KEY = 'munirah_learning_progress_v1';
@@ -26,6 +28,7 @@ const DEFAULT_PROGRESS: StoredProgress = {
   completedVerses: [],
   quizResults: {},
   lastVisitedVerseId: 1,
+  difficultWords: {},
 };
 
 function loadInitialProgress(): StoredProgress {
@@ -46,6 +49,14 @@ function loadInitialProgress(): StoredProgress {
         parsed.lastVisitedVerseId <= MUNIRAH_VERSES.length
           ? parsed.lastVisitedVerseId
           : 1,
+      difficultWords:
+        parsed.difficultWords && typeof parsed.difficultWords === 'object'
+          ? Object.fromEntries(
+              Object.entries(parsed.difficultWords).filter(
+                ([, val]) => val === true
+              )
+            )
+          : {},
     };
   } catch {
     return DEFAULT_PROGRESS;
@@ -158,6 +169,28 @@ export function useLearningProgress() {
     });
   }, []);
 
+  const toggleDifficultWord = useCallback((wordKey: string) => {
+    setProgress((prev) => {
+      const next = { ...prev.difficultWords };
+      if (next[wordKey]) {
+        delete next[wordKey];
+      } else {
+        next[wordKey] = true;
+      }
+      return {
+        ...prev,
+        difficultWords: next,
+      };
+    });
+  }, []);
+
+  const clearDifficultWords = useCallback(() => {
+    setProgress((prev) => ({
+      ...prev,
+      difficultWords: {},
+    }));
+  }, []);
+
   const resetAllProgress = useCallback((keepName = true) => {
     setProgress((prev) => ({
       ...DEFAULT_PROGRESS,
@@ -181,12 +214,15 @@ export function useLearningProgress() {
       averageQuizPercent = Math.round(sumPercent / takenQuizzesCount);
     }
 
+    const difficultWordsCount = Object.keys(progress.difficultWords).length;
+
     return {
       totalVerses,
       completedCount,
       completionPercent,
       takenQuizzesCount,
       averageQuizPercent,
+      difficultWordsCount,
     };
   }, [progress]);
 
@@ -201,6 +237,8 @@ export function useLearningProgress() {
     markVerseCompleted,
     saveQuizResult,
     resetVerseQuiz,
+    toggleDifficultWord,
+    clearDifficultWords,
     resetAllProgress,
   };
 }

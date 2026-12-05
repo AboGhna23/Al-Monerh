@@ -4,6 +4,7 @@ import { useLearningProgress } from './hooks/useLearningProgress';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { ActiveView, Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
+import { HomeView } from './components/HomeView';
 import { DashboardView } from './components/DashboardView';
 import { FullPoemView } from './components/FullPoemView';
 import { VerseLessonView } from './components/VerseLessonView';
@@ -20,10 +21,13 @@ export const App: React.FC = () => {
     toggleVerseCompleted,
     saveQuizResult,
     resetVerseQuiz,
+    toggleDifficultWord,
+    clearDifficultWords,
     resetAllProgress,
   } = useLearningProgress();
 
-  const [activeView, setActiveView] = useState<ActiveView>({ type: 'dashboard' });
+  // الشاشة الرئيسية المستقلة هي نقطة البداية الافتراضية بعد تسجيل الاسم
+  const [activeView, setActiveView] = useState<ActiveView>({ type: 'home' });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -57,7 +61,7 @@ export const App: React.FC = () => {
         onToggleTheme={toggleTheme}
         onSubmitName={(name) => {
           setUserName(name);
-          setActiveView({ type: 'dashboard' });
+          setActiveView({ type: 'home' });
         }}
       />
     );
@@ -69,7 +73,7 @@ export const App: React.FC = () => {
       : undefined;
 
   return (
-    <div className="min-h-screen flex bg-[#F6F2E9] dark:bg-[#0C1628] text-[#1F242D] dark:text-[#F2EFE9] transition-colors">
+    <div className="min-h-screen flex bg-islamic-pattern text-[#1F242D] dark:text-[#F2EFE9] transition-colors">
       {/* القائمة الجانبية على اليمين (ثابتة في الحاسوب، منسدلة في الجوال) */}
       <Sidebar
         activeView={activeView}
@@ -91,11 +95,16 @@ export const App: React.FC = () => {
           userName={progress.userName}
           theme={theme}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onGoHome={() => handleNavigate({ type: 'home' })}
           onToggleTheme={toggleTheme}
           onOpenSettings={() => setSettingsOpen(true)}
         />
 
         <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+          {activeView.type === 'home' && (
+            <HomeView progress={progress} stats={stats} onNavigate={handleNavigate} />
+          )}
+
           {activeView.type === 'dashboard' && (
             <DashboardView
               progress={progress}
@@ -105,7 +114,12 @@ export const App: React.FC = () => {
           )}
 
           {activeView.type === 'full-poem' && (
-            <FullPoemView progress={progress} onNavigate={handleNavigate} />
+            <FullPoemView
+              progress={progress}
+              onNavigate={handleNavigate}
+              onToggleDifficultWord={toggleDifficultWord}
+              onClearDifficultWords={clearDifficultWords}
+            />
           )}
 
           {activeView.type === 'verse' && currentVerse && (
@@ -121,7 +135,7 @@ export const App: React.FC = () => {
           )}
         </main>
 
-        <footer className="border-t border-[#E5DEC9] dark:border-[#223656] py-4 px-4 sm:px-6 text-center text-xs text-[#525B6B] dark:text-[#A6B5C9]">
+        <footer className="border-t border-[#E5DEC9] dark:border-[#364659] bg-[#FBF9F4]/80 dark:bg-[#283544]/80 backdrop-blur-[1px] py-4 px-4 sm:px-6 text-center text-xs text-[#525B6B] dark:text-[#B4C0CE]">
           منظومة «المنيرة في مهم علم السيرة» للشيخ د. صالح بن عبد الله العصيمي — جميع التقدم يُحفظ
           محلياً على متصفحك.
         </footer>
@@ -138,9 +152,7 @@ export const App: React.FC = () => {
         onToggleTheme={toggleTheme}
         onResetProgress={(keepName) => {
           resetAllProgress(keepName);
-          if (!keepName) {
-            setActiveView({ type: 'dashboard' });
-          }
+          setActiveView({ type: 'home' });
         }}
       />
     </div>

@@ -15,9 +15,24 @@
   }
 
   html.dark body {
-    background-color: #0c1628;
+    background-color: #202b37;
     color: #f2efe9;
   }
+}
+
+/* خلفية بزخرفة هندسية إسلامية ثمانية متصلة (Seamless SVG Pattern) بهادئة عالية */
+.bg-islamic-pattern {
+  background-color: #f6f2e9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238C6D46' stroke-width='1' stroke-opacity='0.075' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolygon points='35.15,35.15 84.85,35.15 84.85,84.85 35.15,84.85'/%3E%3Cpolygon points='60,24.85 95.15,60 60,95.15 24.85,60'/%3E%3Cpolygon points='60,44 71.3,48.7 76,60 71.3,71.3 60,76 48.7,71.3 44,60 48.7,48.7'/%3E%3Cpolyline points='24.85,0 24.85,24.85 0,24.85'/%3E%3Cline x1='35.15' y1='0' x2='0' y2='35.15'/%3E%3Cpolyline points='95.15,0 95.15,24.85 120,24.85'/%3E%3Cline x1='84.85' y1='0' x2='120' y2='35.15'/%3E%3Cpolyline points='24.85,120 24.85,95.15 0,95.15'/%3E%3Cline x1='35.15' y1='120' x2='0' y2='84.85'/%3E%3Cpolyline points='95.15,120 95.15,95.15 120,95.15'/%3E%3Cline x1='84.85' y1='120' x2='120' y2='84.85'/%3E%3Cpolyline points='35.15,0 60,24.85 84.85,0'/%3E%3Cpolyline points='35.15,120 60,95.15 84.85,120'/%3E%3Cpolyline points='0,35.15 24.85,60 0,84.85'/%3E%3Cpolyline points='120,35.15 95.15,60 120,84.85'/%3E%3Cline x1='24.85' y1='24.85' x2='35.15' y2='35.15'/%3E%3Cline x1='95.15' y1='24.85' x2='84.85' y2='35.15'/%3E%3Cline x1='24.85' y1='95.15' x2='35.15' y2='84.85'/%3E%3Cline x1='95.15' y1='95.15' x2='84.85' y2='84.85'/%3E%3Cpolyline points='16,0 11.3,11.3 0,16'/%3E%3Cpolyline points='104,0 108.7,11.3 120,16'/%3E%3Cpolyline points='16,120 11.3,108.7 0,104'/%3E%3Cpolyline points='104,120 108.7,108.7 120,104'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+}
+
+html.dark .bg-islamic-pattern {
+  background-color: #202b37;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D4B475' stroke-width='1' stroke-opacity='0.065' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolygon points='35.15,35.15 84.85,35.15 84.85,84.85 35.15,84.85'/%3E%3Cpolygon points='60,24.85 95.15,60 60,95.15 24.85,60'/%3E%3Cpolygon points='60,44 71.3,48.7 76,60 71.3,71.3 60,76 48.7,71.3 44,60 48.7,48.7'/%3E%3Cpolyline points='24.85,0 24.85,24.85 0,24.85'/%3E%3Cline x1='35.15' y1='0' x2='0' y2='35.15'/%3E%3Cpolyline points='95.15,0 95.15,24.85 120,24.85'/%3E%3Cline x1='84.85' y1='0' x2='120' y2='35.15'/%3E%3Cpolyline points='24.85,120 24.85,95.15 0,95.15'/%3E%3Cline x1='35.15' y1='120' x2='0' y2='84.85'/%3E%3Cpolyline points='95.15,120 95.15,95.15 120,95.15'/%3E%3Cline x1='84.85' y1='120' x2='120' y2='84.85'/%3E%3Cpolyline points='35.15,0 60,24.85 84.85,0'/%3E%3Cpolyline points='35.15,120 60,95.15 84.85,120'/%3E%3Cpolyline points='0,35.15 24.85,60 0,84.85'/%3E%3Cpolyline points='120,35.15 95.15,60 120,84.85'/%3E%3Cline x1='24.85' y1='24.85' x2='35.15' y2='35.15'/%3E%3Cline x1='95.15' y1='24.85' x2='84.85' y2='35.15'/%3E%3Cline x1='24.85' y1='95.15' x2='35.15' y2='84.85'/%3E%3Cline x1='95.15' y1='95.15' x2='84.85' y2='84.85'/%3E%3Cpolyline points='16,0 11.3,11.3 0,16'/%3E%3Cpolyline points='104,0 108.7,11.3 120,16'/%3E%3Cpolyline points='16,120 11.3,108.7 0,104'/%3E%3Cpolyline points='104,120 108.7,108.7 120,104'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
 }
 
 /* تنسيق خاص للأبيات الشعرية والآيات والأحاديث بخط أميري */
@@ -47,13 +62,13 @@
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #0c1628;
+  background: #202b37;
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #223656;
+  background: #364659;
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #314b75;
+  background: #485d75;
 }
