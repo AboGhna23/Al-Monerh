@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #f6f2e9;
+    color: #1f242d;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: #0c1628;
+    color: #f2efe9;
+  }
+}
+
+/* تنسيق خاص للأبيات الشعرية والآيات والأحاديث بخط أميري */
+.font-poetry {
+  font-family: 'Amiri', Georgia, serif;
+  line-height: 2.15;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+/* شريط تمرير هادئ ورصين */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #efe9dc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfc5ae;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b5a88d;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0c1628;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #223656;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #314b75;
+}
